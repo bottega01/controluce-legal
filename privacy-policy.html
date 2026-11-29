@@ -10,19 +10,20 @@
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <style>
   /* --------------------------------------------------------------
-     PER-APP VARIABLES — the only lines that change from one app
-     to another. Map them from themes.json.
+     VARIABILI DELL'APP — generate da themes.json con build.py.
+     Non modificare qui: cambia themes.json e rigenera.
      -------------------------------------------------------------- */
   :root{
-    --app-name:"Controluce";
-    --accent:#92552D;              /* app colour */
+    --accent:#92552D;
     --ink:#171715;
     --paper:#F2EEE4;
     --muted:#716B62;
     --line:rgba(23,23,21,.18);
+    --tint:rgba(23,23,21,.045);
+    --link-line:rgba(146,85,45,.35);
   }
 
-  /* Fonts served from the site repo: same domain, one file for all apps. */
+  /* Caratteri serviti dal sito: stesso dominio, un file per tutte le app. */
   @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;
     src:url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
   @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;
@@ -33,52 +34,60 @@
     src:url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
 
   *{box-sizing:border-box;margin:0;padding:0}
+  /* Testo che segue le dimensioni scelte in iOS (anche nel browser dell'app):
+     la radice prende il corpo di sistema, tutto il resto è in rem. */
+  html{font-size:17px;-webkit-text-size-adjust:100%}
+  @supports (font:-apple-system-body){html{font:-apple-system-body}}
   body{background:var(--paper);color:var(--ink);
     font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
-    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word}
   .wrap{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,72px) clamp(20px,5vw,32px) 96px}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
     padding-bottom:22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .brand{font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+  .brand{font-weight:600;font-size:.88rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
   .brand sup{color:var(--accent);font-size:.62em;font-weight:500;vertical-align:super}
-  .doc{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;
+  .doc{font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.13em;
     text-transform:uppercase;color:var(--muted)}
 
-  h1{font-size:clamp(30px,5.5vw,46px);line-height:1.08;letter-spacing:-.03em;
+  h1{font-size:max(1.3rem,clamp(30px,5.5vw,46px));hyphens:auto;line-height:1.08;letter-spacing:-.03em;
     font-weight:600;margin:clamp(38px,6vw,64px) 0 10px}
-  .app{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.13em;
+  .app{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.13em;
     text-transform:uppercase;color:var(--accent)}
-  .updated{color:var(--muted);font-size:14px;margin-top:14px;
+  .updated{color:var(--muted);font-size:.82rem;margin-top:14px;
     padding-bottom:clamp(28px,4vw,44px);border-bottom:1px solid var(--line)}
 
-  h2{font-size:20px;font-weight:600;letter-spacing:-.015em;
+  h2{font-size:1.18rem;hyphens:auto;font-weight:600;letter-spacing:-.015em;
     margin:clamp(34px,4.5vw,52px) 0 12px;scroll-margin-top:24px}
-  h3{font-size:16px;font-weight:600;margin:26px 0 8px}
+  h3{font-size:1.06rem;font-weight:600;margin:26px 0 8px}
   p{margin:0 0 14px;max-width:66ch}
   ul,ol{margin:0 0 16px;padding-left:22px;max-width:66ch}
   li{margin-bottom:7px}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line);
-    border-bottom-color:color-mix(in srgb,var(--accent) 35%,transparent)}  /* underline follows the app colour */
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--link-line)}
   a:hover{border-bottom-color:var(--accent)}
   strong{font-weight:600}
 
-  .box{background:rgba(23,23,21,.045);border-left:2px solid var(--accent);
+  .box{background:var(--tint);border-left:2px solid var(--accent);
     padding:18px 20px;margin:24px 0}
   .box p:last-child{margin-bottom:0}
 
-  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:15px}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.88rem}
   th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-weight:600;font-size:13px;letter-spacing:.02em}
+  th{font-weight:600;font-size:.76rem;letter-spacing:.02em}
 
   .foot{margin-top:clamp(48px,7vw,80px);padding-top:24px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    font-size:13px;color:var(--muted)}
+    font-size:.76rem;color:var(--muted)}
   .foot a{color:var(--muted);border-bottom-color:var(--line)}
   .foot nav{display:flex;gap:18px;flex-wrap:wrap}
 
   @media print{body{background:#fff} .top,.foot nav{display:none}}
+
+  /* Segnaposto ancora da compilare: evidenziati, e una pagina che li contiene
+     non è pubblicabile (build.py lo segnala). */
+  .ph{background:#FFF1B8;color:#171715;padding:0 3px;border-radius:2px;font-weight:600}
 </style>
 </head>
 <body>
@@ -91,35 +100,75 @@
 
   <p class="app" style="margin-top:clamp(38px,6vw,64px)">Controluce</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: <strong>9 October 2026</strong></p>
+  <p class="updated">Last updated: <strong>29 November 2026</strong></p>
 
   <h2>1. In short</h2>
   <div class="box">
-    <p>Controluce needs no account. Your photos, birth details and readings stay on your phone. Something is sent only when you ask Luigi for a text, and only if you have agreed. There are no ads and no tracking.</p>
+    <p>Controluce has no account, no ads and no tracking. We keep your photos, birth details and readings only on your iPhone. Nothing leaves it unless you have agreed, and then only what is listed in section 2. The texts are written by artificial intelligence.</p>
   </div>
 
-  <h2>2. What is sent</h2>
-  <p>For a hand reading: the photos of your hands, reduced in size and without location data, your answers to the questions about your hands, and a summary of your birth chart if you gave your birth details. For horoscope texts: the summary of your birth chart and, for some of them, your answers to Luigi and a few lines from your latest reading. No photos. For a reading for two, the other person's chart too: ask them first. Your name never leaves your phone.</p>
+  <h2>2. What leaves your iPhone</h2>
+  <p>Only after you have agreed:</p>
+  <ul>
+    <li><strong>For a hand reading</strong>: the photos of your hands, made smaller and without location data, which hand you write with, a few measurements of your palms worked out on your iPhone, and a summary of your birth chart if you gave your birth details. For an extra photo, also what the first reading couldn't see.</li>
+    <li><strong>For horoscope texts</strong>: the summary of your birth chart, the date (today's or the one you chose), and short coded fingerprints of your recent texts, so that Luigi doesn't repeat himself. For your day, your week and the dates you choose, also the passages of the planets over your birth chart, each with its dates. For some of them, also your answers to Luigi and a few lines from your latest reading. No photos.</li>
+    <li><strong>For a reading for two</strong>: the other person's birth chart too. Ask them first.</li>
+    <li><strong>With every request for a text</strong>: the receipt Apple signed for that purchase, and a proof from Apple's App Attest service that the request comes from the real App.</li>
+    <li><strong>With every request</strong>, a random code the App creates for this installation; our service checks it and doesn't keep it.</li>
+    <li><strong>From the Hands tab</strong>, at most once an hour, the App asks our service whether a launch price applies, sending only that random code.</li>
+    <li><strong>Each time you tap to buy something</strong>, the App first asks our service whether it is open, again sending only that random code.</li>
+  </ul>
+  <p>Your name never leaves your iPhone, and neither does the way you asked Luigi to address you.</p>
 
   <h2>3. Who writes the texts</h2>
-  <p>The texts are written by Anthropic, a US artificial-intelligence company. Under its <a href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> it does not use this data to train its models, and as a rule it <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">deletes it within 30 days</a>.</p>
+  <p>An external artificial-intelligence provider, based in the United States, writes the texts. Under its terms, it does not use this data to train its models, and as a rule it deletes it within 30 days.</p>
 
-  <h2>4. What we keep</h2>
-  <p>Requests pass through us on their way to Anthropic. We keep no photos and no texts: only simple counters, linked to a random code, to limit how often texts can be requested. They delete themselves after about two months.</p>
+  <h2>4. What our service keeps</h2>
+  <p>Requests pass through our service on their way to the artificial-intelligence provider. It runs on a hosting provider that, like any network, sees your iPhone's IP address; we don't keep it. We keep no photos and no texts. We keep only what we need to give you what you paid for and to prevent misuse:</p>
+  <ul>
+    <li>counters of your requests, the times of paid requests that ended without a text, and a note of any text you're owed (with its date, if you chose one). They are linked to a coded fingerprint of the identifier Apple gives your Apple Account for this App, so they don't start over if you reinstall the App, erase everything or use another iPhone;</li>
+    <li>the day your Apple Account first asked for the first reading, with part of the coded fingerprint of that purchase, linked to the same coded fingerprint;</li>
+    <li>the public part of the key your iPhone creates for the App, and for each hand reading when it was delivered and how many extra photos it had;</li>
+    <li>for each single purchase, a coded fingerprint of it, with when it was used and a coded fingerprint of the key of the iPhone that received the text; if the purchase was opened again (section 5), a note of when.</li>
+  </ul>
 
-  <h2>5. Your consent and your rights</h2>
-  <p>You can withdraw your consent at any time in the App's settings: from then on, nothing is sent. You can access, correct or delete your data; since almost everything is on your phone, you can do it from the App itself. For anything else, write to us. You can also contact your data protection authority.</p>
+  <h2>5. Where your data is, and for how long</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>How long</th></tr>
+    <tr><td>Photos, birth details, readings, your name</td><td>Your iPhone, not in its backups</td><td>Until you delete them or the App</td></tr>
+    <tr><td>Other settings (your consent, reminders)</td><td>Your iPhone, also in its backups</td><td>Until you delete the App</td></tr>
+    <tr><td>What is sent for a text</td><td>The artificial-intelligence provider</td><td>Deleted as a rule within 30 days</td></tr>
+    <tr><td>The list of purchases already used</td><td>Your iCloud, if it's on</td><td>Until you use Erase everything (another iPhone of yours with the App can put it back)</td></tr>
+    <tr><td>Counters, notes of texts you're owed, your iPhone's key, the records of hand readings</td><td>Our service</td><td>About two months after your last request</td></tr>
+    <tr><td>The day your Apple Account first asked for the first reading</td><td>Our service</td><td>62 days</td></tr>
+    <tr><td>The record of a used single purchase</td><td>Our service</td><td>Five years; from about eight days after it was used, only the day it was used</td></tr>
+    <tr><td>The note that a purchase was opened again</td><td>Our service</td><td>Five years; from about a month after its last request, only the day it was opened again</td></tr>
+  </table>
+  <p>The record of a used purchase stays so that the purchase can't be used again, even after Erase everything or a reinstall. For about the first eight days it also keeps when it was used and which key received the text, so that within seven days a text lost on the way can be asked for again from that iPhone without paying twice (a little longer, if a problem on our side held it up). If the text asked for again doesn't arrive either, the purchase can be opened again, so that you can use it; we then keep a note that it was opened again, so that it gives at most one more text.</p>
 
-  <h2>6. Adults only</h2>
+  <h2>6. Transfers outside Europe</h2>
+  <p>The artificial-intelligence provider and our hosting provider are in the United States. Transfers to the artificial-intelligence provider rely on the European Commission's standard contractual clauses; transfers to our hosting provider rely on its data processing terms, which include those clauses.</p>
+
+  <h2>7. Purchases</h2>
+  <p>Payments are handled by Apple. We never see your name or your card.</p>
+
+  <h2>8. Pages you open</h2>
+  <p>These pages and bottega01.com open in a browser inside the App; «Rate the app» opens the App Store. Those sites receive the usual data of any web visit, under their own rules.</p>
+
+  <h2>9. Crash reports</h2>
+  <p>If you choose in iOS Settings to share analytics with app developers, Apple may send us crash reports. We use them only to fix problems.</p>
+
+  <h2>10. Your rights</h2>
+  <p>You can withdraw your consent at any time in the App's settings: from then on, nothing is sent to our service or to the artificial-intelligence provider. In the App you can delete single photos and readings, or everything at once. What our service keeps can't be deleted from the App: the counters delete themselves, and the record of a used purchase after five years. It is filed under coded fingerprints of identifiers that you don't see and that never reach us with your name or email, so from a message we can't tell which records are yours, and we can't show, correct or delete them on request. You can complain to your data protection authority, and write to us about anything.</p>
+
+  <h2>11. Adults only</h2>
   <p>Controluce is for people aged 18 or over.</p>
 
-  <h2>7. Changes</h2>
+  <h2>12. Changes</h2>
   <p>If this policy changes, the date at the top is updated.</p>
 
-  <h2>8. Contact</h2>
+  <h2>13. Contact</h2>
   <p>bottega01 — <a href="mailto:privacy@bottega01.com">privacy@bottega01.com</a></p>
-
-
 
   <footer class="foot">
     <span>© 2026 bottega01</span>
